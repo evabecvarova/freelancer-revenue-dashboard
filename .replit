@@ -1,0 +1,12 @@
+# Replit configuration for a static HTML/CSS/JS site.
+# Pressing "Run" serves the folder so the preview window works.
+run = "python3 -m http.server 8080"
+
+# For publishing: Replit's static deployment serves these files directly.
+[deployment]
+deploymentTarget = "static"
+publicDir = "."
+
+[[ports]]
+localPort = 8080
+externalPort = 80

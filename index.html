@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelancer Revenue Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Freelancer Revenue Dashboard</h1>
+    <p class="subtitle">Static Data Prototype</p>
+  </header>
+
+  <main class="container">
+    <!-- Controls: upload, template download, sheet picker, date range -->
+    <section class="controls-bar">
+      <label class="upload-label">
+        <input type="file" id="fileInput" accept=".xls,.xlsx,.csv" />
+        <span>⬆ Upload Excel / CSV</span>
+      </label>
+      <button id="templateBtn" class="reset-btn" type="button">⬇ Download template</button>
+      <button id="resetBtn" class="reset-btn" type="button">Reset to sample data</button>
+
+      <!-- Sheet picker: shown only for multi-sheet workbooks -->
+      <label class="select-group" id="sheetGroup" hidden>
+        Sheet
+        <select id="sheetSelect"></select>
+      </label>
+
+      <!-- Month range filter -->
+      <label class="select-group">
+        From
+        <select id="fromSelect"></select>
+      </label>
+      <label class="select-group">
+        To
+        <select id="toSelect"></select>
+      </label>
+
+      <span id="uploadStatus" class="upload-status"></span>
+    </section>
+
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <span class="kpi-label">Total Revenue</span>
+        <span class="kpi-value" id="kpiTotalRevenue">—</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Average Invoice Value</span>
+        <span class="kpi-value" id="kpiAvgInvoice">—</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Total Invoices</span>
+        <span class="kpi-value" id="kpiTotalInvoices">—</span>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="chart-grid">
+      <div class="card chart-card">
+        <h2>Revenue by Month</h2>
+        <canvas id="revenueChart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h2>Invoices per Month</h2>
+        <canvas id="invoicesChart"></canvas>
+      </div>
+      <div class="card chart-card pie-card">
+        <h2>Revenue Distribution by Client</h2>
+        <canvas id="clientChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Chart.js · Static Data Prototype</p>
+  </footer>
+
+  <!-- CDN libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
