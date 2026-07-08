@@ -142,11 +142,16 @@ body {
   color: var(--accent);
 }
 
-/* Charts */
+/* Charts — two even columns, so cards never leave big empty gaps */
 .chart-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
 }
 
 .chart-card h2 {
@@ -155,18 +160,95 @@ body {
   font-weight: 600;
 }
 
-.chart-card canvas {
-  width: 100% !important;
-  max-height: 300px;
+/* Fixed-height canvas box keeps every chart the same size and filling its card */
+.chart-canvas {
+  position: relative;
+  height: 260px;
 }
 
-/* Pie chart spans full width on wide screens for balance */
-.pie-card {
+.chart-canvas--tall {
+  height: 340px;
+}
+
+.chart-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ABC analysis (Pareto) chart spans both columns — it needs the room */
+.abc-card {
   grid-column: 1 / -1;
 }
 
-.pie-card canvas {
-  max-height: 320px;
+.h2-hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Sharp one-line takeaway under each chart */
+.chart-note {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+}
+
+.chart-note:empty {
+  border-top: none;
+  padding-top: 0;
+}
+
+.chart-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ABC class summary chips */
+.abc-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.abc-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+
+.abc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.abc-chip-body {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.abc-chip-body strong {
+  font-size: 1.05rem;
+}
+
+.abc-chip-body small {
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
 /* Footer */
@@ -177,7 +259,13 @@ body {
   font-size: 0.85rem;
 }
 
+/* Stack charts into a single column on narrow screens */
+@media (max-width: 760px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .header h1 { font-size: 1.5rem; }
-  .pie-card { grid-column: auto; }
 }

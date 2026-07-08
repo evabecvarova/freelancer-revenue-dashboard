@@ -9,10 +9,12 @@ Upload your own Excel/CSV file (or use the built-in sample data) and instantly s
 ## Features
 
 - **KPI cards** — Total Revenue, Average Invoice Value, and Total Invoices, recalculated live.
-- **Three charts** (powered by [Chart.js](https://www.chartjs.org/)):
+- **Five charts** (powered by [Chart.js](https://www.chartjs.org/)):
   - Revenue by Month (bar)
   - Invoices per Month (line)
   - Revenue Distribution by Client (pie)
+  - Product Distribution (doughnut)
+  - **ABC Analysis** — a revenue [Pareto chart](https://en.wikipedia.org/wiki/Pareto_chart) that ranks products by revenue and classifies them into **A / B / C** tiers by cumulative share (80% / 95% thresholds), so you can instantly see which products drive most of the income — the kind of insight normally locked inside a CRM.
 - **Upload your own data** — drop in an `.xlsx`, `.xls`, or `.csv` file ([SheetJS](https://sheetjs.com/) parses it in the browser).
 - **Multi-sheet support** — pick which sheet to load from a workbook.
 - **Month-range filter** — narrow the view to a "From → To" range.
@@ -23,12 +25,14 @@ Upload your own Excel/CSV file (or use the built-in sample data) and instantly s
 
 The uploaded sheet's first row must be headers. Expected columns:
 
-| Month | Revenue | Invoices | Client A | Client B | Client C | ... |
-|-------|---------|----------|----------|----------|----------|-----|
-| Jan   | 850     | 5        | 400      | 300      | 150      | ... |
+| Month | Revenue | Invoices | Client A | Client B | ... | Product A | Product B | ... |
+|-------|---------|----------|----------|----------|-----|-----------|-----------|-----|
+| Jan   | 850     | 5        | 400      | 300      | ... | 470       | 230       | ... |
 
 - `Month`, `Revenue`, and `Invoices` are required (matched case-insensitively).
-- Any additional columns are treated as **clients** and feed the pie chart — add as many as you like.
+- Columns whose header starts with **`Product`** feed the Product Distribution and ABC Analysis charts.
+- Any **other** additional column is treated as a **client** and feeds the client pie chart.
+- Add as many client and product columns as you like.
 - Use the **⬇ Download template** button in the app to get a ready-made file.
 
 ## Running it

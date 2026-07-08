@@ -61,15 +61,30 @@
     <section class="chart-grid">
       <div class="card chart-card">
         <h2>Revenue by Month</h2>
-        <canvas id="revenueChart"></canvas>
+        <div class="chart-canvas"><canvas id="revenueChart"></canvas></div>
+        <p class="chart-note" id="revenueNote"></p>
       </div>
       <div class="card chart-card">
         <h2>Invoices per Month</h2>
-        <canvas id="invoicesChart"></canvas>
+        <div class="chart-canvas"><canvas id="invoicesChart"></canvas></div>
+        <p class="chart-note" id="invoicesNote"></p>
       </div>
-      <div class="card chart-card pie-card">
+      <div class="card chart-card">
         <h2>Revenue Distribution by Client</h2>
-        <canvas id="clientChart"></canvas>
+        <div class="chart-canvas"><canvas id="clientChart"></canvas></div>
+        <p class="chart-note" id="clientNote"></p>
+      </div>
+      <div class="card chart-card">
+        <h2>Product Distribution</h2>
+        <div class="chart-canvas"><canvas id="productChart"></canvas></div>
+        <p class="chart-note" id="productNote"></p>
+      </div>
+
+      <div class="card chart-card abc-card">
+        <h2>ABC Analysis <span class="h2-hint">— revenue Pareto (80% / 95% tiers)</span></h2>
+        <div class="chart-canvas chart-canvas--tall"><canvas id="abcChart"></canvas></div>
+        <div id="abcSummary" class="abc-summary"></div>
+        <p class="chart-note" id="abcNote"></p>
       </div>
     </section>
   </main>
