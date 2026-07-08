@@ -2,9 +2,11 @@
 
 An interactive dashboard that turns a freelancer's invoicing data into clear, at-a-glance insights — built as a static web app with no backend or build step.
 
-Upload your own Excel/CSV file (or use the built-in sample data) and instantly see your revenue trends, invoice counts, and how income is split across clients.
+Upload your own Excel/CSV file (or use the built-in sample data) and instantly see your revenue trends, invoice counts, and how income is split across clients and products.
 
-![Static Data Prototype](https://img.shields.io/badge/type-static%20prototype-4f46e5) ![No build step](https://img.shields.io/badge/build-none-7c3aed)
+**▶ [Live demo](https://freelancer-revenue-dashboard.onrender.com/)** — try it in your browser, no install needed.
+
+[![Live on Render](https://img.shields.io/badge/live%20demo-Render-46e3b7)](https://freelancer-revenue-dashboard.onrender.com/) ![Static site](https://img.shields.io/badge/type-static%20site-4f46e5) ![No build step](https://img.shields.io/badge/build-none-7c3aed)
 
 ## Features
 
@@ -49,7 +51,9 @@ python -m http.server 8080
 
 > Tip: opening via a local server (rather than double-clicking the file) avoids occasional browser restrictions on file uploads.
 
-**On Replit:** this repo includes a `.replit` config. Import the folder into a Replit, press **Run**, and the preview will serve the site. To publish, use Replit's **Deploy → Static** option (public directory: `.`).
+**Live deployment:** the app is hosted on **[Render](https://render.com/)** as a static site and **auto-deploys on every push to `main`** — no build command needed (publish directory: `.`). Live URL: <https://freelancer-revenue-dashboard.onrender.com/>
+
+**On Replit (alternative):** this repo also includes a `.replit` config — import the folder, press **Run**, and use Replit's **Deploy → Static** option (public directory: `.`).
 
 ## Tech stack
 
